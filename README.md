@@ -113,3 +113,14 @@ For the access-control lab, I configured users, groups and directory permissions
 
 I'm still developing my skills, so I'm focusing on understanding why commands work rather than just memorising them.
 
+### Learning Approach
+
+This home lab is part of my journey into IT support and cybersecurity.
+
+I'm using a combination of online courses, research and AI-assisted guidance to develop my technical knowledge through hands-on experience.
+
+While some of the troubleshooting and documentation is guided, I carry out the practical work myself, examine the results and make sure I understand what the commands and configurations are doing.
+
+My goal is to gradually become more independent, moving from guided exercises towards troubleshooting problems and building projects without assistance.
+
+This repository documents both what I've achieved and what I've learned along the way.
