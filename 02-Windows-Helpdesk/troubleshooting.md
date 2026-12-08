@@ -31,11 +31,13 @@ I proceeded to filter for Event IDs with `42, 107, 1`.
 I identified a log around the time of the problem, `08/12/2026 19:11:34`, which detailed
 >The system is entering sleep. Sleep Reason: Button or Lid
 suggesting that windows had initiated sleep.
+
 I narrowed down the pssible reasons to what could have triggered this so i went to check the power-button and lid settings.
 I found both the action of pressing power button and closing lid to trigger sleep. 
 
 I researched into what can place the laptop to sleep and found that:
 >"Some laptops use magnetic sensors to detect when their lids close. A nearby magnetic object, such as a phone case or magnetic accessory, can sometimes trigger sleep even when the laptop is open."
+
 I checked my surroundings and noticed my magnetic phone charger that was near my laptop.
 
 ### Possible Cause 
