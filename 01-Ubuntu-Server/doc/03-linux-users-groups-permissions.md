@@ -138,3 +138,9 @@ I also learned that group ownership and permissions are separate settings. Chang
 Both departmental access configurations have been implemented and tested.
 
 The finance configuration was planned from memory, with verification and access testing completed during guided study.
+
+## Further learning
+
+After completing the department permission exercises, I started studying **Access Control Lists (ACLs)**, including named-user permissions, ACL masks and effective permissions. This was guided learning, not a separately verified ACL deployment.
+
+[Read my ACL learning notes](04-access-control-lists.md).

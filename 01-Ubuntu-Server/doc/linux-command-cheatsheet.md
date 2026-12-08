@@ -273,3 +273,65 @@ A Permission denied result can be a successful security test when access is inte
 Examples:
 - `ls -la` — Detailed listing including hidden entries.
 - `ls -ld /srv/finance-team` — Detailed information about the directory itself.
+
+## Access Control Lists (guided theory)
+
+These commands were discussed in guided learning; they are **not proof of a completed ACL lab on my server**.
+
+| Command | What it does |
+|---|---|
+| `getfacl filename` | Displays file or directory ACL entries |
+| `sudo setfacl -m u:sarah:r-- filename` | Example of adding a read-only ACL for a named user |
+
+- The **ACL mask** can limit the effective permissions of a named-user or group entry.
+- Effective ACL permissions may be narrower than an entry's displayed permissions.
+- Permissions on parent directories can still block access.
+
+[More detailed ACL notes](04-access-control-lists.md).
+
+## Service Inspection and systemd
+
+| Command | What it does |
+|---|---|
+| `systemctl status ssh.service --no-pager` | Shows the SSH service state without a pager |
+| `systemctl status ssh.socket --no-pager` | Shows the SSH socket state |
+| `systemctl --failed --type=service --no-pager` | Lists failed service units |
+| `systemctl cat UNIT` | Shows a unit's on-disk definition and drop-ins |
+| `systemctl show UNIT -p ExecStart --no-pager` | Shows the `ExecStart` property systemd has loaded |
+| `sudo systemctl daemon-reload` | Reloads systemd unit definitions (does not restart services) |
+
+**Remember:** `active` is not the same as `enabled`. A socket unit can activate a service on demand. A `Type=oneshot` service can run its commands in sequence.
+
+## Journal Logs and Searching
+
+| Command | What it does |
+|---|---|
+| `journalctl -u ssh.service --no-pager` | Shows SSH-related journal entries |
+| `journalctl -b -1 --no-pager` | Shows entries from the previous boot when available |
+| `journalctl -p warning -n 15 --no-pager` | Shows recent warning-or-higher severity entries |
+| `journalctl --since 'YYYY-MM-DD HH:MM:SS'` | Limits entries to after a given timestamp |
+| `journalctl --until 'YYYY-MM-DD HH:MM:SS'` | Limits entries to before a given timestamp |
+| `grep -F 'text'` | Matches literal text rather than a regular expression |
+| `grep -n 'text'` | Adds output line numbers to matching lines |
+
+- `SIGTERM` is a termination request. It does not, on its own, prove a crash.
+- Investigate events surrounding a log entry before deciding on a cause.
+
+## Network Readiness and Safe Configuration Checks
+
+| Command | What it does |
+|---|---|
+| `networkctl list --no-pager` | Lists network interfaces and status |
+| `networkctl status eno1 --no-pager` | Shows detailed information for Ethernet |
+| `networkctl status wlo1 --no-pager` | Shows detailed information for Wi-Fi |
+| `sudo netplan get ethernets` | Inspects Ethernet settings in Netplan |
+| `sudo cmp file-a file-b` | Compares files; returns `0` if identical |
+| `echo $?` | Displays the last command's exit status |
+
+- `no-carrier` means the interface is not detecting a physical link, not necessarily that it is administratively disabled.
+- `routable` is a network operational state; `configured` is a setup state.
+- `sudo netplan generate` validates/generates configuration but does **not** apply it to live networking.
+- `sudo systemctl daemon-reload` reloads unit definitions but does **not** restart `systemd-networkd`.
+- A direct readiness check returning `0` does not automatically verify that a subsequent boot will be free of delays.
+
+[Read the network-readiness investigation](../troubleshooting.md#issue-3--network-readiness-timeout).

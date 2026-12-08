@@ -54,13 +54,20 @@ This helped me understand that commands run on different computers depending on 
 - I need to pay attention to whether I'm using Windows PowerShell or a Linux shell.
 - Troubleshooting starts with understanding where the problem is happening.
 
-## What I still need to learn
+## SSH authentication — what still needs checking
 
-- How SSH authentication works and why my connection didn't request a password.
-- How to use SSH keys confidently.
+My initial notes raised a question about why I did not see a password prompt on one connection. My later command cheat sheet records a successful password-authenticated SSH session, so I should not present key-based authentication as already configured. I need to verify exactly which authentication method is currently being used.
+
+Things I still want to learn:
+
+- How to set up and verify SSH key authentication.
 - How to secure and maintain SSH access.
 - How to reconnect and troubleshoot independently without step-by-step guidance.
 
+## What I explored afterwards
+
+I later investigated `ssh.service`, `ssh.socket` and journal entries relating to SSH during a system shutdown. Those belong in the separate [services and journal notes](05-services-and-journal.md) and [troubleshooting investigation](../troubleshooting.md#issue-2--ssh-termination-during-shutdown), rather than repeating them in this initial SSH setup walkthrough.
+
 ## Next steps
 
-Investigate my SSH authentication method, practise reconnecting, and learn basic Linux administration.
+Verify the current SSH authentication method, practise reconnecting and work towards key-based authentication when I understand the setup and recovery options.
