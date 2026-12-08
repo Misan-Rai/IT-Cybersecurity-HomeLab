@@ -33,8 +33,11 @@ I have applied what I've learned in a practical investigation, documented here: 
 
 As a IT Technicians when investigating for specific logs, in a mountain of event logs, the use of `Custom Views` can help filter through the rubble. 
 Using the action, `Create Custom View`, I filtered through to :
+
 `Logged: Last 24 hours`
+
 `Event level: Critical, Error`
+
 `By log Event logs: Windows Logs/ System`
 
 This filter differs from a temporary one as we can go back to the specific configured filter in the future without having to reconfigure it or having it be reset once application is closed. 
@@ -46,7 +49,7 @@ The above configuration filters the event logs to only showing level critical or
 Through this I identified a log `Event 7022, Service Control Manager, 08/12/2026 18:32:07` that had a description stating:
 <The Update Orchestrator Service service did not respond on starting. 
 
-Using the run terminal command, `services.msc`, where the local services are displayed, I investigated the `Update Orchestrator Service`. I concluded that the service's "Startup Type" was "Automatic(default) and that it was currently running. 
+Using the run terminal command, `services.msc`, where the local services are displayed, I investigated the `Update Orchestrator Service`. I concluded that the service's "Startup Type" was "Automatic(default)" and that it was currently running. 
 I also used the terminal powershell to determine the current status of the service
 ```
 Get-Service -Name Usosvc
