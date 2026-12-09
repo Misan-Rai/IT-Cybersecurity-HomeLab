@@ -64,3 +64,4 @@ This shows that the service is indeed currently running.
 **The findings of my investigation** conclude that the service was not responding during start up at ` 08/12/2026 18:32:07`, resulting in the log and is currently working as of the time of writing this document. 
 Although, I cannot conclude the reason of this event, a further investigation will need to take place to determine the cause and whether the issue occurs again in the future. 
 
+
