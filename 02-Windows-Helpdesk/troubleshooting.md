@@ -53,3 +53,6 @@ I have now placed my charger far away from the laptop.
 I have confirmed that the laptop did not shutdown and instead had entered sleep, being triggered by button press or lid, while also confirming that my magnetic charger interfers with this trigger. 
 The underlying cause is yet to be confirmed , I will continue to monitor my laptop with my charger or any magnetic device far away from my laptop.
 
+*** Update *** 
+After couple weeks of monitoring I also came across the realisation that my Iphone, when not in a case, will also reproduce the same result as the magentic charger when placed near my laptop. I tend to use my phone without the case when I am on the laptop and charging so I can conclude the issue I had come across was most likely due to my phone, adding from the fact that this issue has never came about before and I have performed a full scan of my laptop with no problems. 
+
