@@ -1,4 +1,4 @@
-### Task manager and Processes 
+# Task manager and Processes 
 
 The task manager is a software tool that helps identify running processes, resource usage, hardware performance, and services on the computer. 
 
