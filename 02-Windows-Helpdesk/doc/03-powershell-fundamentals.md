@@ -8,6 +8,7 @@ It allows administrators to perform various tasks such as investigating and mana
 
 
 PowerShell also supports **pipelines**, where objects are passed between commands, allowing further filtering and processing to access specific properties and methods.
+
 I've used PowerShell specifically in my home lab to create local user accounts and inspect their security identifiers (SIDs). 
 
 ## Cmdlets and Naming Conventions
@@ -31,11 +32,13 @@ These are some of the cmdlets that I have personally used
 ## Objects, Properties and Methods 
 
 In PowerShell, **objects** are the structured representation of something. 
+
 **Properties** are the characteristics of an object and **methods** are the operations of an object.
 
 An example of an object in my home lab is the local user account `lab.finance02`. After creating the account, I used `Get-LocalUser` to retrieve the user object and inspect its properties, including `Name`, `Description`, `Enabled` and `SID`.
 
 Another useful command I had learned about was `Get-Member`. This listed out all the possible properties and methods I could use, which was useful when trying to discover the unfamiliar cmdlet such as `Get-LocalUser`. 
+
 Here is what we would see when trying to discover an unfamiliar cmdlet's properties:
 ```powershell
 Get-LocalUser | Get-Member -MemberType Property
@@ -66,6 +69,7 @@ During my home lab experiment, I used the following command to store a local use
 `$OldSID = (Get-LocalUser -Name "lab.finance02").SID.Value`
 
 The dot operators `.SID` and `.Value`, specifically enabled me to access the security identifier object and the string representation of the SID object. 
+
 This was useful for me as I was able to store the current SID of the account for evidence and comparison. I wanted to investigate how Windows handles security identifiers and whether they remain the same when recreating an account with the same username and password.
 
 ### Properties vs Methods
@@ -148,9 +152,73 @@ This command pipeline retrieves process objects and passes them to `Where-Object
 
 **Accumulated CPU time** is the total processor time consumed by a process 
 
-Accumulated CPU time takes into account the multiple threads the process has when calculating, which can explain processes that have been open for 100 seconds but have accumulated CPU time of 200.
+**Accumulated CPU time** takes into account the multiple threads the process has when calculating, which can explain processes that have been open for 100 seconds but have accumulated CPU time of 200.
 
 **CPU utilisation** is the portion of available processing capacity in percentage. 
 
 When troubleshooting performance issue, investigating the **accumulated CPU time** only takes into account the total time the process has consumed the processor.
 A process with high accumulated CPU time may currently have very low CPU utilisation. We can use the `Task Manager - Process - CPU` to investigate specific instances that is utilising the CPU heavily to determine a possible factor causing the performance issue 
+
+## Selecting Properties and Formatting Output
+
+| Cmdlet | Purpose | How it works |
+|---|---|---|
+| Select-Object | Filters to display specific defined properties of an object | Creates new objects containing the selected properties |
+| Format-List | creates formatting instruction objects | Produces formatting instructions that determine how information is presented |
+
+**Pipeline ordering** establishes the sequence the original object passes through. This is important when trying to retrieve specific information, for example, `Format-List` retrieves the objects from preceding commands and produces format instruction object with the objects properties, telling them how to be displayed. This should come at the end of a pipeline to ensure the original object filters through, retrieving the necessary information before being formatted. 
+
+During my investigation with a local account I had created, I tried to verify the existence of my account and display the `Name`, `Enabled`, `ID`, and `PasswordLastSet` using :
+
+```PowerShell
+Get-LocalUser -Name "lab.finance01" | Select-Object Name, Enabled, SID, PasswordLastSet
+```
+
+The output, `PasswordLastSet` timestamp, had experienced truncation due to limited terminal width, however the underlying property value had remained unaffected.
+
+```PowerShell
+Get-LocalUser -Name "lab.finance02" |
+Select-Object Name, FullName, Enabled, SID, PasswordLastSet |
+Format-List
+```
+
+`Format-List` creates formatting instruction objects with the outputted object properties, resolving the issue of the terminal width truncating the property value. 
+
+## Variables, Parameters and Arguments
+
+### Variables and Assignment Operators
+
+**Variables** store values of different data types in a named location. Values are assigned to a variable using the assignment operator **=**, which assigns the result of the expression on its right. Administrators can use variables to store information that may be necessary for comparison, evidence or use in future expressions. 
+
+For example, while creating my local user account, `"lab.finance02"` I had stored their password using:
+
+```powershell
+$Password = Read-Host ""Enter Finance test password" -AsSecureString
+```
+
+In this command the users input is retrieved by `Read-Host`, displaying the string to "Enter Password", and is masked and stored as a secure string in the variable, `$Password`. 
+
+### Parameters and Arguments
+
+A **parameter** specifies an input or option that a command accepts, while an **argument** is the value supplied to the parameter.
+
+In the command to create a local user account:
+```powershell
+New-LocalUser -Name "lab.finance02" -FullName "Finance Test User" -Description "Project Superman - Finance test account" -Password $Password
+```
+An example of a parameter is `-Password` and the argument is `$Password`.
+Here we can see the argument we provided is a variable, previously made. 
+
+The variable contains the `SecureString` obejct of the password we had the user input and satisfies the parameter validation so we are able to use it. 
+
+**Switch parameters** are parameters that we are able to use that dont need an argument to produce a behaviour, such as `-AsSecureString`. 
+
+### Parameter Validation
+
+**Parameter validation** is the process of checking whether the current inputted argument satisfies the predefined requirements. 
+
+Failure to meet the requirement will result in an error. 
+
+I came across this issue during my local account creation, where the error message stated that my argument for the `-Description` parameter exceeded the **maximum length of 48 characters**.
+
+I resolved this by shortening my description to meet the requirements. After executing the command again, I received no further error messages and proceeded to verify the existence of my account using `Get-LocalUser`.
